@@ -1,0 +1,356 @@
+<Window x:Class="TeknikPanel.DetayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Arıza Detayları"
+        Height="720" Width="650"
+        WindowStartupLocation="CenterOwner"
+        Background="#E8EAF6"
+        ResizeMode="CanResize"
+        MinHeight="600" MinWidth="600">
+
+    <Window.Resources>
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- BAŞLIK - Modern Gradient -->
+            <Border Grid.Row="0" CornerRadius="10" Padding="20,15">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1A237E" Offset="0"/>
+                        <GradientStop Color="#3F51B5" Offset="0.5"/>
+                        <GradientStop Color="#5C6BC0" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border.Effect>
+                    <DropShadowEffect Color="#3F51B5" BlurRadius="15" ShadowDepth="3" Opacity="0.5"/>
+                </Border.Effect>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Border Background="White" CornerRadius="8" Padding="8" Margin="0,0,12,0">
+                        <TextBlock Text="🔧" FontSize="24"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="txtFisNo" 
+                                   Foreground="White"
+                                   FontSize="20"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Arıza Detayları ve Güncelleme"
+                                   Foreground="#C5CAE9"
+                                   FontSize="12"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- DETAY ALANLARI - Modern Cards -->
+            <Border Grid.Row="2" Background="White" CornerRadius="10" Padding="25">
+                <Border.Effect>
+                    <DropShadowEffect Color="#00000033" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                </Border.Effect>
+                <StackPanel>
+
+                    <!-- Bilgi Kartları Başlığı -->
+                    <Border Background="#E3F2FD" CornerRadius="8" Padding="12" Margin="0,0,0,20">
+                        <TextBlock Text="📋 Arıza Bilgileri" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#64B5F6"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Birim -->
+                    <TextBlock Text="📍 Birim" 
+                               FontSize="13" 
+                               Foreground="#7986CB" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               MouseLeftButtonDown="Label_MouseLeftButtonDown"
+                               Cursor="Hand"/>
+                    <TextBox x:Name="txtBirim" 
+                             IsReadOnly="True"
+                             Style="{StaticResource ModernTextBox}"
+                             Margin="0,0,0,15"
+                             Background="#F5F5F5"
+                             BorderBrush="#9E9E9E"
+                             Foreground="#333"/>
+
+                    <!-- Tarih/Saat -->
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="📅 Tarih" 
+                                       FontSize="13" 
+                                       Foreground="#7986CB" 
+                                       FontWeight="SemiBold" 
+                                       Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtTarih" 
+                                     IsReadOnly="True"
+                                     Style="{StaticResource ModernTextBox}"
+                                     Background="#F5F5F5"
+                                     BorderBrush="#9E9E9E"
+                                     Foreground="#333"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="🕐 Saat" 
+                                       FontSize="13" 
+                                       Foreground="#7986CB" 
+                                       FontWeight="SemiBold" 
+                                       Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtSaat" 
+                                     IsReadOnly="True"
+                                     Style="{StaticResource ModernTextBox}"
+                                     Background="#F5F5F5"
+                                     BorderBrush="#9E9E9E"
+                                     Foreground="#333"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Şikayet -->
+                    <TextBlock Text="📋 Arıza Açıklaması" 
+                               FontSize="13" 
+                               Foreground="#7986CB" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               MouseLeftButtonDown="Label_MouseLeftButtonDown"
+                               Cursor="Hand"/>
+                    <TextBox x:Name="txtSikayet" 
+                             IsReadOnly="True"
+                             Height="80"
+                             Padding="12"
+                             Margin="0,0,0,15"
+                             Background="#FFF9C4"
+                             BorderBrush="#FFD54F"
+                             BorderThickness="2"
+                             FontSize="14"
+                             Foreground="#333"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"/>
+
+                    <!-- Personel Bilgileri -->
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="👤 Personel Adı" 
+                                       FontSize="13" 
+                                       Foreground="#7986CB" 
+                                       FontWeight="SemiBold" 
+                                       Margin="0,0,0,5"
+                                       MouseLeftButtonDown="Label_MouseLeftButtonDown"
+                                       Cursor="Hand"/>
+                            <TextBox x:Name="txtPersonel" 
+                                     IsReadOnly="True"
+                                     Style="{StaticResource ModernTextBox}"
+                                     Background="#F5F5F5"
+                                     BorderBrush="#9E9E9E"
+                                     Foreground="#333"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="📞 Telefon" 
+                                       FontSize="13" 
+                                       Foreground="#7986CB" 
+                                       FontWeight="SemiBold" 
+                                       Margin="0,0,0,5"
+                                       MouseLeftButtonDown="Label_MouseLeftButtonDown"
+                                       Cursor="Hand"/>
+                            <TextBox x:Name="txtTelefon" 
+                                     IsReadOnly="True"
+                                     Style="{StaticResource ModernTextBox}"
+                                     Background="#F5F5F5"
+                                     BorderBrush="#9E9E9E"
+                                     Foreground="#333"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Aciliyet -->
+                    <TextBlock Text="⚡ Aciliyet Durumu" 
+                               FontSize="13" 
+                               Foreground="#7986CB" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               MouseLeftButtonDown="Label_MouseLeftButtonDown"
+                               Cursor="Hand"/>
+                    <TextBox x:Name="txtAciliyet" 
+                             IsReadOnly="True"
+                             Style="{StaticResource ModernTextBox}"
+                             Margin="0,0,0,20"
+                             Background="#FFEBEE"
+                             BorderBrush="#EF9A9A"
+                             BorderThickness="2"
+                             Foreground="#C62828"
+                             FontWeight="Bold"/>
+
+                    <!-- Güncelleme Bölümü Başlığı -->
+                    <Border Background="#E8F5E9" CornerRadius="8" Padding="12" Margin="0,0,0,20">
+                        <TextBlock Text="🔄 Durum Güncelleme" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#81C784"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Durum Seçimi -->
+                    <TextBlock Text="🔄 Arıza Durumu" 
+                               FontSize="13" 
+                               Foreground="#7986CB" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbDurum"
+                              Height="40"
+                              Margin="0,0,0,15"
+                              Background="White"
+                              BorderBrush="#7986CB"
+                              BorderThickness="2"
+                              FontSize="14"
+                              Padding="10">
+                        <ComboBoxItem Content="İnceleniyor" Foreground="#FFB74D" FontWeight="SemiBold"/>
+                        <ComboBoxItem Content="Onarılma Esnasında" Foreground="#64B5F6" FontWeight="SemiBold"/>
+                        <ComboBoxItem Content="Tamamlandı" Foreground="#81C784" FontWeight="SemiBold"/>
+                    </ComboBox>
+
+                    <!-- Teknik Not -->
+                    <TextBlock Text="📝 Teknik Not" 
+                               FontSize="13" 
+                               Foreground="#7986CB" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtNot" 
+                             Height="100"
+                             Padding="12"
+                             Background="White"
+                             BorderBrush="#81C784"
+                             BorderThickness="2"
+                             FontSize="14"
+                             Foreground="#333"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             MaxLength="500"
+                             ToolTip="Arıza hakkında teknik notlarınızı buraya yazabilirsiniz (Max 500 karakter)"/>
+
+                    <!-- Dosya Ekleri -->
+                    <TextBlock Text="📎 Dosya Ekleri"
+                               FontSize="13" Foreground="#7986CB" FontWeight="SemiBold"
+                               Margin="0,16,0,5"/>
+                    <ListBox x:Name="lstEkler" Height="80" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Dosya Ekle" Height="32" Padding="12,0" Margin="0,0,8,0"
+                                Click="BtnEkEkle_Click"/>
+                        <Button Content="Dosyayı Aç" Height="32" Padding="12,0"
+                                Click="BtnEkAc_Click"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+<!-- BUTONLAR - Modern Style -->
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Button Grid.Column="0"
+                        Height="45"
+                        Background="#81C784"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        FontSize="15"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="BtnKaydet_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" 
+                                                CornerRadius="8"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#66BB6A"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <Button.Effect>
+                        <DropShadowEffect Color="#81C784" BlurRadius="10" ShadowDepth="2" Opacity="0.3"/>
+                    </Button.Effect>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="💾" FontSize="16" Margin="0,0,8,0"/>
+                        <TextBlock Text="KAYDET" FontSize="15"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="2"
+                        Height="45"
+                        Background="#9E9E9E"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        FontSize="15"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="BtnIptal_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" 
+                                                CornerRadius="8"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#757575"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="✖" FontSize="16" Margin="0,0,8,0"/>
+                        <TextBlock Text="İPTAL" FontSize="15"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+        </Grid>
+    </ScrollViewer>
+</Window>

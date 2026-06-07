@@ -1,0 +1,341 @@
+<Window x:Class="PersonelApp.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Arıza Takip Sistemi - Personel Girişi"
+        Height="650" Width="480"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <Window.Resources>
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="CaretBrush" Value="#5C6BC0"/>
+            <Setter Property="SelectionBrush" Value="#5C6BC0"/>
+            <Setter Property="SelectionOpacity" Value="0.4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                TextElement.Foreground="{TemplateBinding Foreground}">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        VerticalAlignment="Center"
+                                        Margin="{TemplateBinding Padding}"
+                                        Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#5C6BC0"/>
+                                <Setter TargetName="border" Property="Background" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="CaretBrush" Value="#5C6BC0"/>
+            <Setter Property="SelectionBrush" Value="#5C6BC0"/>
+            <Setter Property="SelectionOpacity" Value="0.4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="PasswordChar" Value="●"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                TextElement.Foreground="{TemplateBinding Foreground}">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        VerticalAlignment="Center"
+                                        Margin="{TemplateBinding Padding}"
+                                        Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#5C6BC0"/>
+                                <Setter TargetName="border" Property="Background" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LoginButton" TargetType="Button">
+            <Setter Property="Height" Value="54"/>
+            <Setter Property="Background" Value="#5C6BC0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3F51B5"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#BDBDBD"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CloseButton" TargetType="Button">
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="20">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E57373"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="20" Background="White" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="0" Opacity="0.25"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- BAŞLIK ALANI -->
+            <Border Grid.Row="0" CornerRadius="20,20,0,0" Padding="35,30">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#5C6BC0" Offset="0"/>
+                        <GradientStop Color="#3F51B5" Offset="0.5"/>
+                        <GradientStop Color="#283593" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid>
+                    <!-- Kapat Butonu -->
+                    <Button x:Name="btnClose" 
+                            Style="{StaticResource CloseButton}"
+                            Content="✕"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="0,-10,-10,0"
+                            Click="BtnClose_Click"/>
+
+                    <StackPanel HorizontalAlignment="Center">
+                        <!-- İkon -->
+                        <Border Background="White" 
+                                CornerRadius="50" 
+                                Width="100" Height="100" 
+                                Padding="20"
+                                Margin="0,0,0,20">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" BlurRadius="15" ShadowDepth="0" Opacity="0.2"/>
+                            </Border.Effect>
+                            <Viewbox>
+                                <Path Fill="#5C6BC0" 
+                                      Data="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"
+                                      Stretch="Uniform"/>
+                            </Viewbox>
+                        </Border>
+
+                        <!-- Başlık -->
+                        <TextBlock Text="Arıza Takip Sistemi" 
+                                 Foreground="White" 
+                                 FontSize="26" 
+                                 FontWeight="Bold"
+                                 FontFamily="Segoe UI"
+                                 HorizontalAlignment="Center"
+                                 Margin="0,0,0,5"/>
+                        <TextBlock Text="Personel Girişi" 
+                                 Foreground="#E3F2FD" 
+                                 FontSize="15"
+                                 FontFamily="Segoe UI"
+                                 HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- GİRİŞ FORMU -->
+            <StackPanel Grid.Row="1" Margin="45,35,45,45">
+                
+                <!-- Kullanıcı Adı -->
+                <TextBlock Text="KULLANICI ADI" 
+                         FontSize="13" 
+                         Foreground="#424242" 
+                         FontWeight="SemiBold"
+                         FontFamily="Segoe UI"
+                         Margin="3,0,0,12"
+                         MouseLeftButtonDown="Label_MouseLeftButtonDown"
+                         Cursor="Hand"/>
+                <Grid Margin="0,0,0,25">
+                    <TextBox x:Name="txtUsername"
+                             Height="50"
+                             Padding="15,12"
+                             FontSize="16"
+                             FontFamily="Segoe UI"
+                             Background="#F5F5F5"
+                             Foreground="#000000"
+                             CaretBrush="#5C6BC0"
+                             BorderThickness="2"
+                             BorderBrush="Transparent"
+                             VerticalContentAlignment="Center"
+                             KeyDown="TxtUsername_KeyDown"
+                             TextChanged="TxtUsername_TextChanged"/>
+                </Grid>
+
+                <!-- Şifre -->
+                <TextBlock Text="ŞİFRE" 
+                         FontSize="13" 
+                         Foreground="#424242" 
+                         FontWeight="SemiBold"
+                         FontFamily="Segoe UI"
+                         Margin="3,0,0,12"
+                         MouseLeftButtonDown="Label_MouseLeftButtonDown"
+                         Cursor="Hand"/>
+                <Grid Margin="0,0,0,20">
+                    <PasswordBox x:Name="txtPassword"
+                                 Height="50"
+                                 Padding="15,12"
+                                 FontSize="16"
+                                 FontFamily="Segoe UI"
+                                 Background="#F5F5F5"
+                                 Foreground="#000000"
+                                 CaretBrush="#5C6BC0"
+                                 BorderThickness="2"
+                                 BorderBrush="Transparent"
+                                 VerticalContentAlignment="Center"
+                                 KeyDown="TxtPassword_KeyDown"
+                                 PasswordChanged="TxtPassword_PasswordChanged"/>
+                </Grid>
+
+                <!-- Beni Hatırla -->
+                <CheckBox x:Name="chkRememberMe" 
+                        Content="Beni Hatırla" 
+                        FontSize="13"
+                        FontFamily="Segoe UI"
+                        Foreground="#666666"
+                        Margin="0,0,0,20"
+                        VerticalAlignment="Center"/>
+
+                <!-- Hata Mesajı -->
+                <Border x:Name="errorPanel" 
+                      Background="#FFEBEE" 
+                      BorderBrush="#EF5350" 
+                      BorderThickness="1"
+                      CornerRadius="8" 
+                      Padding="15"
+                      Margin="0,0,0,15"
+                      Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⚠" FontSize="16" Margin="0,0,10,0" Foreground="#D32F2F" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtError" 
+                                 Text="Kullanıcı adı veya şifre hatalı!"
+                                 FontSize="13"
+                                 FontFamily="Segoe UI" 
+                                 FontWeight="Medium"
+                                 Foreground="#C62828"
+                                 TextWrapping="Wrap"
+                                 VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Loading Gösterge -->
+                <Border x:Name="loadingPanel" 
+                      Background="#E3F2FD" 
+                      BorderBrush="#5C6BC0" 
+                      BorderThickness="1"
+                      CornerRadius="8" 
+                      Padding="15"
+                      Margin="0,0,0,15"
+                      Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="⏳" FontSize="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Giriş yapılıyor..." 
+                                 FontSize="13"
+                                 FontFamily="Segoe UI" 
+                                 FontWeight="Medium"
+                                 Foreground="#1565C0"
+                                 VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Giriş Butonu -->
+                <Button x:Name="btnLogin" 
+                      Style="{StaticResource LoginButton}"
+                      Content="GİRİŞ YAP"
+                      Click="BtnLogin_Click"
+                      Margin="0,5,0,0"/>
+
+                <!-- Alt Bilgi -->
+                <TextBlock Text="© 2026 Hastane Bilgi İşlem" 
+                         FontSize="11" 
+                         Foreground="#BDBDBD"
+                         FontFamily="Segoe UI"
+                         HorizontalAlignment="Center"
+                         Margin="0,25,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

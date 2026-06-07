@@ -1,0 +1,44 @@
+<Window x:Class="ArizaTakip.Common.AuditLogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Denetim Kayıtları"
+        Height="520" Width="950"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="İşlem:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox x:Name="cmbFilter" Width="160" SelectionChanged="CmbFilter_SelectionChanged">
+                <ComboBoxItem Content="Tümü" IsSelected="True"/>
+                <ComboBoxItem Content="LOGIN"/>
+                <ComboBoxItem Content="LOGOUT"/>
+                <ComboBoxItem Content="FAULT_CREATE"/>
+                <ComboBoxItem Content="FAULT_UPDATE"/>
+                <ComboBoxItem Content="FAULT_DELETE"/>
+                <ComboBoxItem Content="PASSWORD_CHANGE"/>
+                <ComboBoxItem Content="USER_CREATE"/>
+            </ComboBox>
+            <Button Content="Yenile" Width="80" Height="28" Margin="12,0,0,0" Click="BtnYenile_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dgLogs" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  HeadersVisibility="Column" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Tarih" Binding="{Binding ActionDate}" Width="140"/>
+                <DataGridTextColumn Header="Kullanıcı" Binding="{Binding UserName}" Width="100"/>
+                <DataGridTextColumn Header="İşlem" Binding="{Binding Action}" Width="120"/>
+                <DataGridTextColumn Header="Detay" Binding="{Binding Details}" Width="*"/>
+                <DataGridTextColumn Header="Durum" Binding="{Binding StatusText}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2" Content="Kapat" Width="80" Height="32" HorizontalAlignment="Right"
+                Margin="0,12,0,0" Click="BtnClose_Click"/>
+    </Grid>
+</Window>

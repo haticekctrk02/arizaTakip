@@ -1,0 +1,484 @@
+﻿<Window x:Class="TeknikPanel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Teknik Servis Paneli"
+        Height="720" Width="1300"
+        MinHeight="720" MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#E8EAF6">
+
+    <Window.Resources>
+        <!-- Modern Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#7986CB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#5C6BC0"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ÜST BAŞLIK - Modern Gradient -->
+        <Border CornerRadius="10" Padding="18">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#5C6BC0" Offset="0"/>
+                    <GradientStop Color="#7986CB" Offset="0.5"/>
+                    <GradientStop Color="#9FA8DA" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect Color="#7986CB" BlurRadius="15" ShadowDepth="3" Opacity="0.3"/>
+            </Border.Effect>
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#FFFFFF" CornerRadius="8" Padding="8" Margin="0,0,12,0">
+                        <TextBlock Text="🔧" FontSize="24"/>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="Teknik Servis Paneli"
+                                   Foreground="White"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="Arıza Yönetim Sistemi"
+                                   Foreground="#C5CAE9"
+                                   FontSize="11"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="txtKullanici" Foreground="White" FontSize="11" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <Border Background="#00000033" CornerRadius="6" Padding="10,5" Margin="0,0,10,0">
+                        <TextBlock x:Name="txtSonYenileme"
+                                   Foreground="White"
+                                   FontSize="11"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    <Button Content="🔄  Yenile"
+                            Style="{StaticResource ModernButton}"
+                            Background="#81C784"
+                            FontSize="13"
+                            Margin="0,0,8,0"
+                            Click="BtnYenile_Click">
+                        <Button.Effect>
+                            <DropShadowEffect Color="#81C784" BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                        </Button.Effect>
+                    </Button>
+                    <Button x:Name="btnKullanicilar"
+                            Content="Kullanıcılar"
+                            Style="{StaticResource ModernButton}"
+                            Background="#5C6BC0"
+                            FontSize="13"
+                            Margin="0,0,8,0"
+                            Visibility="Collapsed"
+                            Click="BtnKullanicilar_Click"/>
+                    <Button x:Name="btnAuditLog"
+                            Content="Kayıtlar"
+                            Style="{StaticResource ModernButton}"
+                            Background="#78909C"
+                            FontSize="13"
+                            Margin="0,0,8,0"
+                            Visibility="Collapsed"
+                            Click="BtnAuditLog_Click"/>
+                    <Button Content="Şifre"
+                            Style="{StaticResource ModernButton}"
+                            Background="#FFB74D"
+                            FontSize="13"
+                            Margin="0,0,8,0"
+                            Click="BtnSifre_Click"/>
+                    <Button Content="Çıkış"
+                            Style="{StaticResource ModernButton}"
+                            Background="#E57373"
+                            FontSize="13"
+                            Click="BtnCikis_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="15"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- SOL FİLTRE PANELİ - Modern Design -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="10"
+                    Padding="18">
+                <Border.Effect>
+                    <DropShadowEffect Color="#00000033" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <Border Background="#7986CB" CornerRadius="8" Padding="10" Margin="0,0,0,20">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔍" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Filtrele" 
+                                       FontWeight="Bold"
+                                       FontSize="16"
+                                       Foreground="White"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Birim" FontSize="12" Foreground="#7986CB" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbBirim" Height="35" Margin="0,0,0,15" FontSize="13" BorderBrush="#B0BEC5" BorderThickness="2">
+                        <ComboBoxItem Content="Tümü" IsSelected="True"/>
+                        <ComboBoxItem Content="Ameliyathane"/>
+                        <ComboBoxItem Content="Röntgen"/>
+                        <ComboBoxItem Content="Poliklinik"/>
+                        <ComboBoxItem Content="Laboratuvar"/>
+                        <ComboBoxItem Content="Acil Servis"/>
+                        <ComboBoxItem Content="Yoğun Bakım"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Durum" FontSize="12" Foreground="#7986CB" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbDurum" Height="35" Margin="0,0,0,15" FontSize="13" BorderBrush="#B0BEC5" BorderThickness="2">
+                        <ComboBoxItem Content="Tümü" IsSelected="True"/>
+                        <ComboBoxItem Content="İnceleniyor"/>
+                        <ComboBoxItem Content="Onarılma Esnasında"/>
+                        <ComboBoxItem Content="Tamamlandı"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Aciliyet" FontSize="12" Foreground="#7986CB" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbAciliyet" Height="35" Margin="0,0,0,15" FontSize="13" BorderBrush="#B0BEC5" BorderThickness="2" SelectionChanged="cmbAciliyet_SelectionChanged">
+                        <ComboBoxItem Content="Tümü" IsSelected="True"/>
+                        <ComboBoxItem Content="Acil"/>
+                        <ComboBoxItem Content="Normal"/>
+                        <ComboBoxItem Content="Düşük"/>
+                    </ComboBox>
+
+                    <Button Content="🔍  FİLTRELE"
+                            Height="40"
+                            Style="{StaticResource ModernButton}"
+                            Background="#FFB74D"
+                            FontSize="14"
+                            Margin="0,20,0,0"
+                            Click="BtnFiltrele_Click">
+                        <Button.Effect>
+                            <DropShadowEffect Color="#FFB74D" BlurRadius="10" ShadowDepth="2" Opacity="0.3"/>
+                        </Button.Effect>
+                    </Button>
+
+                    <Button Content="📥  CSV Dışa Aktar"
+                            Height="40"
+                            Style="{StaticResource ModernButton}"
+                            Background="#81C784"
+                            FontSize="13"
+                            Margin="0,12,0,0"
+                            Click="BtnExport_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- DATA GRID PANELİ - Modern Design -->
+            <Border Grid.Column="2"
+                    Background="White"
+                    CornerRadius="10"
+                    Padding="15">
+                <Border.Effect>
+                    <DropShadowEffect Color="#00000033" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                </Border.Effect>
+
+                <DataGrid x:Name="dgArizalar"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          HeadersVisibility="All"
+                          RowHeight="36"
+                          ColumnHeaderHeight="40"
+                          Background="White"
+                          BorderThickness="0"
+                          AlternatingRowBackground="#F5F5F5"
+                          GridLinesVisibility="Horizontal"
+                          LoadingRow="dgArizalar_LoadingRow"
+                          SelectionMode="Single"
+                          FontSize="13"
+                          MouseDoubleClick="dgArizalar_MouseDoubleClick">
+
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#7986CB"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                            <Setter Property="BorderBrush" Value="#9FA8DA"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Fiş No" Width="75" Binding="{Binding FisNo}">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Foreground" Value="#7986CB"/>
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        
+                        <DataGridTextColumn Header="Tarih" Width="95" Binding="{Binding Tarih}">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        
+                        <DataGridTextColumn Header="Saat" Width="60" Binding="{Binding Saat}">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        
+                        <DataGridTextColumn Header="Birim" Width="110" Binding="{Binding Birim}"/>
+                        <DataGridTextColumn Header="Personel" Width="100" Binding="{Binding Personel}"/>
+                        <DataGridTextColumn Header="Aciliyet" Width="75" Binding="{Binding Aciliyet}">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        
+                        <DataGridTextColumn Header="Durum" Width="140" Binding="{Binding Durum}">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        
+                        <!-- YENİ SÜTUN: TAMAMLANMA DURUMU -->
+                        <DataGridTemplateColumn Header="Tamamlandı" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="4" Padding="8,4" HorizontalAlignment="Center">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Tamamlandi}" Value="True">
+                                                        <Setter Property="Background" Value="#81C784"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Tamamlandi}" Value="False">
+                                                        <Setter Property="Background" Value="#FF8A80"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding TamamlandiMetin}" 
+                                                   Foreground="White" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="11"
+                                                   HorizontalAlignment="Center"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        
+                        <DataGridTemplateColumn Header="İşlemler" Width="135" MinWidth="135">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <Button Content="📝" 
+                                                ToolTip="Detay"
+                                                Width="36" Height="32"
+                                                Margin="3"
+                                                Background="#64B5F6"
+                                                Foreground="White"
+                                                BorderThickness="0"
+                                                FontSize="14"
+                                                Cursor="Hand"
+                                                Click="BtnDetay_Click"
+                                                Tag="{Binding Id}">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border Background="{TemplateBinding Background}" 
+                                                                        CornerRadius="5"
+                                                                        Padding="{TemplateBinding Padding}">
+                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#42A5F5"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                        
+                                        <Button Content="✓" 
+                                                ToolTip="Tamamla"
+                                                Width="36" Height="32"
+                                                Margin="3"
+                                                Background="#81C784"
+                                                Foreground="White"
+                                                BorderThickness="0"
+                                                FontSize="14"
+                                                Cursor="Hand"
+                                                Click="BtnTamamla_Click"
+                                                Tag="{Binding Id}">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border Background="{TemplateBinding Background}" 
+                                                                        CornerRadius="5"
+                                                                        Padding="{TemplateBinding Padding}">
+                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#66BB6A"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                        
+                                        <Button Content="🗑" 
+                                                ToolTip="Sil"
+                                                Width="36" Height="32"
+                                                Margin="3"
+                                                Background="#E57373"
+                                                Foreground="White"
+                                                BorderThickness="0"
+                                                FontSize="14"
+                                                Cursor="Hand"
+                                                Click="BtnSil_Click"
+                                                Tag="{Binding Id}">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border Background="{TemplateBinding Background}" 
+                                                                        CornerRadius="5"
+                                                                        Padding="{TemplateBinding Padding}">
+                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Background" Value="#EF5350"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </Border>
+        </Grid>
+
+<!-- ALT BİLGİ PANELİ - Modern Cards -->
+        <Border Grid.Row="3" 
+                CornerRadius="10"
+                Padding="15"
+                Margin="0,15,0,0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FFFFFF" Offset="0"/>
+                    <GradientStop Color="#F5F5F5" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Effect>
+                <DropShadowEffect Color="#00000033" BlurRadius="15" ShadowDepth="0" Opacity="0.2"/>
+            </Border.Effect>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border Background="#7986CB" CornerRadius="8" Padding="18,10" Margin="0,0,15,0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#7986CB" BlurRadius="10" ShadowDepth="2" Opacity="0.3"/>
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📊" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="Toplam Arıza" Foreground="#C5CAE9" FontSize="10" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="txtToplam" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#FFB74D" CornerRadius="8" Padding="18,10" Margin="0,0,15,0">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#FFB74D" BlurRadius="10" ShadowDepth="2" Opacity="0.3"/>
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⏳" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="Bekleyen" Foreground="#FFF3E0" FontSize="10" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="txtBekleyen" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#81C784" CornerRadius="8" Padding="18,10">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#81C784" BlurRadius="10" ShadowDepth="2" Opacity="0.3"/>
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="✅" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="Tamamlanan" Foreground="#E8F5E9" FontSize="10" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="txtTamamlanan" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+</Window>
+

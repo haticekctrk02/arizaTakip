@@ -1,0 +1,68 @@
+<Window x:Class="TeknikPanel.KullaniciYonetimWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kullanıcı Yönetimi"
+        Height="580" Width="900"
+        WindowStartupLocation="CenterOwner"
+        Background="#E8EAF6">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Kullanıcılar" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <DataGrid x:Name="dgUsers" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" HeadersVisibility="Column" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Kullanıcı" Binding="{Binding Username}" Width="100"/>
+                <DataGridTextColumn Header="Ad Soyad" Binding="{Binding FullName}" Width="*"/>
+                <DataGridTextColumn Header="Rol" Binding="{Binding RoleName}" Width="90"/>
+                <DataGridTextColumn Header="Birim" Binding="{Binding DepartmentName}" Width="110"/>
+                <DataGridTextColumn Header="Durum" Binding="{Binding StatusText}" Width="70"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
+            <Button Content="Yenile" Width="80" Height="32" Margin="0,0,8,0" Click="BtnYenile_Click"/>
+            <Button Content="Pasifleştir" Width="100" Height="32" Margin="0,0,8,0" Click="BtnPasif_Click"/>
+            <Button Content="Aktifleştir" Width="100" Height="32" Margin="0,0,8,0" Click="BtnAktif_Click"/>
+            <Button Content="Kilidi Aç" Width="90" Height="32" Margin="0,0,8,0" Click="BtnKilitAc_Click"/>
+            <PasswordBox x:Name="txtResetPassword" Width="140" Height="32" Margin="0,0,6,0"
+                         ToolTip="Yeni şifre (admin sıfırlama)"/>
+            <Button Content="Şifre Sıfırla" Width="110" Height="32" Click="BtnSifreSifirla_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="3" Margin="0,16,0,0" Padding="12" Background="White" CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.ColumnSpan="5" Text="Yeni Kullanıcı Ekle" FontWeight="SemiBold"/>
+
+                <TextBox x:Name="txtNewUsername" Grid.Row="2" Grid.Column="0" Height="32" Margin="0,0,6,0"
+                         ToolTip="Kullanıcı adı"/>
+                <TextBox x:Name="txtNewFullName" Grid.Row="2" Grid.Column="1" Height="32" Margin="0,0,6,0"
+                         ToolTip="Ad soyad"/>
+                <PasswordBox x:Name="txtNewPassword" Grid.Row="2" Grid.Column="2" Height="32" Margin="0,0,6,0"
+                             ToolTip="Şifre"/>
+                <ComboBox x:Name="cmbNewRole" Grid.Row="2" Grid.Column="3" Height="32" Margin="0,0,6,0"
+                          DisplayMemberPath="RoleName"/>
+                <Button Grid.Row="2" Grid.Column="4" Content="Ekle" Width="70" Height="32" Click="BtnEkle_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

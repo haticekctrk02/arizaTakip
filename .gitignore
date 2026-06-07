@@ -1,0 +1,30 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+Logs/
+
+# NuGet
+*.nupkg
+project.lock.json
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Database (runtime, local)
+Database/*.db
+Database/*.db-*
+**/*.db
+**/*.db-*
+
+# Release / publish outputs
+Release/
+publish/
